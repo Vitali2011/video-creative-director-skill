@@ -1,0 +1,30 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# media
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.blend
+*.blend1
+
+# run artefacts
+previz/
+review/
+frames/
+frames_owner/
+report.json
+report.txt
+blender.log
+cut-song.txt
+beats.txt

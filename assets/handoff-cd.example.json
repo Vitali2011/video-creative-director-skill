@@ -1,0 +1,128 @@
+{
+  "_comment": "Hand-off of creative-director (SKILL.md step 8), read by seedance-video and video-edit. File paths are relative to the reel folder; every field is required except line, which is null in a reel without a hero line in a pause of the song (then the take hand-off has no line_in_take), and opening — null in a reel the song opens (song.enters_at <= 0.5; which start a reel takes is the project profile's), absent in the room take under a cartoon on its TV (seedance-video cartoon.md, part 3). song.cue (optional) is the reel second of the touch in the picture that starts the song: the song enters 0.5-1 s after it. Two clocks: words.json is in seconds of song-cut.mp3; every other second here — opening, shots, song.enters_at, line.gap, captions — is a second of the reel, and a reel second = a words.json second + song.enters_at. This example is made from a real cut: scripts/cut_song.py dad-pancakes.mp3 dad-pancakes.words.json 12.80-36.60 --opening 2.4 (one piece, no seams, no word split, ends in the pause after a line) -> 23.8 s of song, line_gaps [2.92,3.46] [11.56,12.86] [16.2,17.8] [22.72,23.8]; the reel is 2.4 + 23.8 = 26.2 s. hook_code is the code of the opening in references/hooks.md (section 2). opening is the live line the reel opens with: who says it, its words, the reel second it ends (3.5 at the latest); the song enters right there, so song.enters_at equals opening.end and song.song_at stays 0 (the cut plays from its own 0). shots are the 4-6 shots of the take, reel seconds from 0 to the end without gaps; size, angle and move in the camera words of the Seedance guide (SKILL.md step 2, the \"Shots\" row), event — what happens that changes the shot (\"end\" on the last). line.gap is the pause from line_gaps the hero line sits in, in reel seconds — for the record: video-edit judges the line by the words sung under its seconds in the take, not by gap. A caption is on screen from 0 s to the end; each caption's seconds are the seconds of the song line or the moment it belongs to — whether it can be read in that time is measured by video-edit on the finished file; the last one is the end plate «Send this to …». take_seconds is song.enters_at plus the length of song-cut.mp3, rounded up. song.level (optional) is [[reel second, dB], …] — the song turned up by an action in the picture at that second (a volume knob; it only rises), linear between points, 0 = as cut; video-edit plays it. post.send_call is the ending phrase, the same words as the end plate: whom the scenario asks to send the reel to, chosen by the reel's story and the project profile's rule (mother, sister, brother, friend, husband…); null in a reel about a loss. spend_usd holds every spend of the scenario by its own key — lyrics, music, first_frame (the Seedream photo of the first frame) — and the approval's name in the project's spend log; video-edit names each to the user.",
+  "scenario": "scenario.md",
+  "hook_code": "D3",
+  "opening": {
+    "who": "June",
+    "text": "Dad, turn the radio on.",
+    "end": 2.4
+  },
+  "shots": [
+    {
+      "t": 0.0,
+      "end": 2.4,
+      "size": "medium shot",
+      "angle": "eye level, from a phone on the kitchen table",
+      "move": "locked-off camera",
+      "event": "Sam switches the kitchen radio on and the song starts"
+    },
+    {
+      "t": 2.4,
+      "end": 8.84,
+      "size": "medium shot",
+      "angle": "eye level, from a phone on the counter by the stove",
+      "move": "push in",
+      "event": "the song sings his Sunday pancakes and Sam stops the spatula over the pan"
+    },
+    {
+      "t": 8.84,
+      "end": 13.96,
+      "size": "medium close-up",
+      "angle": "eye level, from a phone on the counter by the stove",
+      "move": "locked-off camera",
+      "event": "Sam turns from the stove to June, the spatula still in his hand"
+    },
+    {
+      "t": 13.96,
+      "end": 18.6,
+      "size": "medium shot",
+      "angle": "eye level, from a phone on the kitchen table",
+      "move": "locked-off camera",
+      "event": "after his line June laughs and the chorus starts"
+    },
+    {
+      "t": 18.6,
+      "end": 26.2,
+      "size": "medium close-up",
+      "angle": "eye level, from a phone on the counter by the stove",
+      "move": "locked-off camera",
+      "event": "end"
+    }
+  ],
+  "song": {
+    "file": "song-cut.mp3",
+    "words": "words.json",
+    "song_at": 0,
+    "enters_at": 2.4
+  },
+  "take_seconds": 27,
+  "line": {
+    "who": "Sam",
+    "text": "You?",
+    "gap": [
+      13.96,
+      15.26
+    ]
+  },
+  "captions": [
+    {
+      "text": "Dad thinks it's the radio.",
+      "kind": "hook",
+      "t": 0.0,
+      "end": 8.84,
+      "where": "top, above the heads"
+    },
+    {
+      "text": "\"Dad, turn the radio on.\"",
+      "kind": "line",
+      "t": 0.0,
+      "end": 2.4,
+      "where": "under the speaker's face"
+    },
+    {
+      "text": "♪ you start in on that eighty-six,",
+      "kind": "lyric",
+      "t": 8.84,
+      "end": 11.56,
+      "where": "middle, above the table"
+    },
+    {
+      "text": "*wait… it's about him?!* 😳",
+      "kind": "thought",
+      "t": 11.56,
+      "end": 13.96,
+      "where": "top, above the heads"
+    },
+    {
+      "text": "\"You?\"",
+      "kind": "line",
+      "t": 13.96,
+      "end": 15.26,
+      "where": "under the speaker's face"
+    },
+    {
+      "text": "♪ You say you don't need a thing,",
+      "kind": "lyric",
+      "t": 15.26,
+      "end": 18.6,
+      "where": "middle, above the table"
+    },
+    {
+      "text": "Send this to Dad.",
+      "kind": "hook",
+      "t": 18.6,
+      "end": 26.2,
+      "where": "top, above the heads"
+    }
+  ],
+  "post": {
+    "brief": "Locals 30-60 on Instagram and Facebook; the song's one true detail: every Sunday Dad makes smiley-face pancakes; a Hearth Lane bag of rolls stands on the counter from the first frame. The bakery's address goes in the post text, not on screen (profile).",
+    "send_call": "Send this to Dad."
+  },
+  "spend_usd": {
+    "lyrics": 0,
+    "music": 0.15,
+    "first_frame": 0.045,
+    "approval": "<the name of the user's approval in the project's spend log>"
+  }
+}

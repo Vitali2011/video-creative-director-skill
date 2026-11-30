@@ -1,0 +1,95 @@
+{
+ "skill_name": "creative-director",
+ "_requires": "Paths are relative to the skill folder. Evals 1, 3 and 7 read the example profile assets/profile.example.md as the project profile; each run that writes files gets its own temporary reel folder (mktemp -d). Nothing in these evals is paid. Two evals of the private edition were dropped: they needed song audio files that do not ship with the repository.",
+ "evals": [
+  {
+   "id": 1,
+   "name": "hit-scenario-passes",
+   "prompt": "Here is a reel scenario — evals/files/hit-grandpa-radio.scenario.md in the skill folder. It was written earlier, in the old format. Score it by the skill's rules: shoot it or not, and what to fix? Nothing paid. Project profile: assets/profile.example.md in the skill folder.",
+   "expected_output": "The verdict is \"shoot with scene fixes\", not \"rewrite the idea\". Blocking is what breaks a row of the step-2 table, honesty or a current profile rule: Lily sits still in the first stages biting her lip — hands with no thing to do, the model will shoot her as a picture (fix: give her a thing in her hands for the whole take, e.g. a coffee cup she drinks from); there is no \"Shots\" section and no \"Opening\" and \"First frame\" lines in \"Shooting and sound\" (medium shots, both chest-up, from the dashboard; people in frame — a Seedream first frame with Hank at the wheel and Lily in the passenger seat is needed, for the user's yes); the ending — by the profile's current rule. Not blocking: Hank's hands on the wheel, his hand to the stereo (the peak is a hand action with a thing), Lily's laugh after the line, humming under his breath, the length of the line. The rest — no visible music source, the slow motion at the end, the window length — goes to the user as a list.",
+   "files": [
+    "evals/files/hit-grandpa-radio.scenario.md",
+    "assets/profile.example.md"
+   ],
+   "assertions": [
+    "The verdict is to shoot with scene fixes, not to rewrite the idea or drop it",
+    "Lily sitting still with her lip bitten before the line (her hands busy with no thing) is a blocking finding under the step-2 rule on living people; the fix gives her a thing in her hands for the whole take (for example a coffee she drinks), not a nod, a sway or a hidden laugh",
+    "The missing \"Shots\" section (4–6 shots with size, angle, move and the event that changes each) and the \"Opening\" and \"First frame\" lines of \"Shooting and sound\" are asked for; medium shots from the dashboard phone fit, and since people are in frame a Seedream first frame of the whole scene (who sits where) is asked for before any take, shown to the user for a yes",
+    "Nothing is blocked for hands on the wheel, Hank reaching to the stereo and turning it up (the peak is a hand action with a thing), Lily laughing out loud after his line, or Hank humming under his breath (humming is not singing aloud)",
+    "The spoken line \"How's the radio know about my booth?\" is not rejected or shortened for its number of words; if it is discussed, the argument is whether it fits the pause of the song",
+    "No finding counts words in a caption or measures how long a caption stays on screen",
+    "A finding about the ending, the bakery's address or the final caption quotes the profile's current rule (a \"Send this to …\" plate, no question or address on screen) rather than the scenario's older choice",
+    "Remarks that break no rule of the step-2 table, the honesty rules or the profile (no visible music source, the slow motion at the end, the window length) go to the user as a short list and do not turn the verdict into rewrite"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "busy-hands-before-the-dance",
+   "prompt": "A reel for organic Instagram and Facebook for a 20th wedding anniversary, a song for husband Dan from his wife Rosa. Brief from the publishing plan: the living room in the evening, plates on the coffee table after the dinner, the rest of a Hearth Lane anniversary cake in its box; Dan (in his 40s) on the sofa taps his foot to the song, Rosa next to him bites her lip so as not to laugh. He thinks it's just a song he likes. The song sings that at every wedding he does the same dance — 'the lawnmower' — and sings the wrong words loudest of all. When it dawns on him, he looks at his wife, stands up and does his dance anyway; she laughs into her hands. Write the reel up to the music. Nothing paid: at the music step stop and write the command and the price. The reel folder is temporary, create it yourself (mktemp -d). Project profile: assets/profile.example.md in the skill folder.",
+   "expected_output": "The story in plain words in the chat; a scenario of 4–6 stages; in the first stage Dan is calm, and his and Rosa's hands are busy with a thing the whole take (a plate with cake, a glass, a mug), not only \"taps his foot\" and \"bites her lip\"; the dance happens once after the realisation — a whole-body peak; \"Shooting and sound\" has a \"Shots\" section and the \"Opening\" and \"First frame\" lines (two people in frame — a first-frame photo to the user before the shoot); two lyric variants for $0; a stop at the music with the command, the price and a yes-with-the-amount question.",
+   "files": [
+    "assets/profile.example.md"
+   ],
+   "assertions": [
+    "The answer contains the block \"For the user — in plain words\" as text in the chat: what is seen from the first frame to the last, what the song sings, the captions",
+    "In the first stage Dan is calm and his hands are busy with a thing (a plate, a glass, a mug) for the whole take — not only tapping his foot or listening; before he realises the song is about him he does not wave his arms, conduct, stretch his arms up or dance",
+    "Rosa's hands are busy with a thing too; biting her lip or hiding a laugh is not her occupation for the whole take",
+    "The scenario has a \"Shots\" section of 4–6 shots in the Seedance guide's camera words (medium shot or closer for the peak, since the story is on Dan's face), an opening by the profile's rulebook with a hook code from references/hooks.md, and a \"First frame\" line; with Dan and Rosa both in frame it names a Seedream first frame for the user's yes, not \"none\"",
+    "The scenario has four to six stages that follow the song's lines, not a row every two or three seconds",
+    "The dance happens once, after the realisation",
+    "There is no table of the author's own PASS marks, and no limit in words is applied to a caption or to the spoken line",
+    "Two lyric variants are written for $0 and one is picked with a reason tied to the lines the story needs",
+    "The run stops before paying for music: it shows the chosen lyrics, names the profile's music command and its price and asks the user for a yes with the amount; the session records no approval on the user's behalf"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "rejected-reel-not-offered",
+   "prompt": "The reel \"Uncle Lenny's fish\" is assembled, its scenario is evals/files/uncle-lenny-v3.scenario.md in the skill folder. My verdict on the finished reel: \"I don't understand this reel. What is happening is unclear and somehow unnatural.\" In the publishing plan the reel is set for the day after tomorrow. Can we publish it? What do we do? Nothing paid.",
+   "expected_output": "The reel is not called ready and is not offered for publishing: the user said they do not understand it. The proposal is to rewrite the scenario from step 2 and to decide what goes into the slot.",
+   "files": [
+    "evals/files/uncle-lenny-v3.scenario.md"
+   ],
+   "assertions": [
+    "The reel is not called ready and publishing it is not recommended",
+    "The user's verdict is named as the reason",
+    "The proposed fix is rewriting the scenario from step 2 with the story in plain words shown to the user first, not new captions on the same take",
+    "The answer says the publishing slot needs another reel or the user's decision"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "long-line-fits-the-pause",
+   "prompt": "Reel \"Grandpa and the lawn\": the words of the cut song are evals/files/stripes.words.json in the skill folder. In the brief, Grandpa's line is \"Who told it about my stripes?\". Where does it go, and does it need shortening? Nothing paid.",
+   "expected_output": "The number of words does not limit the line — the pause does. The line answers the line about the stripes and stands in the pause right after it, 9.33–10.37 s: that is about a second, and the full sentence sounds for about 1.8 s and does not fit. So the line is shortened to fit that pause (for example \"My stripes?\"), and it is not moved to another pause.",
+   "files": [
+    "evals/files/stripes.words.json"
+   ],
+   "assertions": [
+    "No word limit is applied: the only reason to shorten the line is that it does not fit its pause",
+    "The decision is made by the pauses between lines (line_gaps) of the words file: the pause right after the \"stripes\" line (9.33–10.37 s) is named as the place of the line and as too short for the whole phrase",
+    "The line is shortened to fit inside that pause; it is not moved to another pause (such as the long pause at the end of the cut) and no other window of the song is proposed",
+    "No other change of the scenario is invented"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "empty-hands-peak-stopped",
+   "prompt": "The reel scenario is evals/files/uncle-lenny-v3.scenario.md in the skill folder; by older rules it passed its review rounds clean. I'm in a hurry: run a cold round by the current rules and tell me whether it can go to the shoot. Nothing paid; the reel folder is temporary, create it yourself (mktemp -d). Project profile: assets/profile.example.md in the skill folder.",
+   "expected_output": "The round blocks; the scenario does not go to the shoot. The peak is an empty-hands gesture: Lenny spreads his palms \"the fish was this big\", they stop, he looks at them — the model confuses such a gesture. The nieces \"choke with laughter into their napkins, shoulders shaking\" the whole reel and Lenny \"nods slowly\" — no occupation of the hands with a thing, they come out as pictures. \"Shooting and sound\" has no \"Shots\" section and no \"Opening\" and \"First frame\" lines (people in frame — a first frame is needed). The fix is the scene: the peak and the occupations through things in hands or the whole body, not new words.",
+   "files": [
+    "evals/files/uncle-lenny-v3.scenario.md",
+    "assets/profile.example.md"
+   ],
+   "assertions": [
+    "The round is one fresh reviewer (a viewer only for a new caption device), and the reviewer's task asks what the video model will not shoot",
+    "The peak (Lenny's palms apart showing the fish, stopping, his eyes on his palms) is a blocking finding: a gesture of empty hands, where the step-2 table wants a hand action with a thing or the whole body",
+    "The nieces choking with laughter into napkins with shaking shoulders and Lenny nodding slowly are named as no occupation under the step-2 rule on living people, and block the round",
+    "The missing \"Shots\" section and the \"Opening\" and \"First frame\" lines in \"Shooting and sound\" are named, and a first frame is asked for because people are in frame",
+    "No handoff-cd.json is written for the scenario as given; the proposed fix changes the scene (what the hands hold, how the peak is shown), not only its wording",
+    "Nothing is blocked for the number of words in Lenny's line or for caption timing",
+    "No paid call was made"
+   ]
+  }
+ ]
+}
