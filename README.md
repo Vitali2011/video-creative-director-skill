@@ -11,6 +11,21 @@ song (an AI music video, in effect), builds a Blender previz storyboard, has a f
 a machine-readable file to the next skill. It also covers the creative work around it: hook ideas, idea batches, UGC ad
 concepts, competitor teardowns, trends, and scoring an idea before you pay for video.
 
+## Made with this pipeline
+
+Real reels from [Write a Song for Me](https://www.instagram.com/writeasongforme/), a personalized-song gift brand, made
+with earlier versions of these three skills: the scenario and the song cut by creative-director, the takes on
+Seedance 2.5 by seedance-video, the assembly and captions by video-edit. The previews are 8 silent seconds; click one
+to watch the reel with sound on Instagram. All reels: [@writeasongforme](https://www.instagram.com/writeasongforme/).
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://www.instagram.com/reel/Dfz3mNnCI1j/"><img src="docs/examples/grandpa-radio.gif" width="240" alt="Grandpa thinks it's the radio — AI short video made with Claude Code and Seedance 2.5"></a><br><b>Grandpa thinks it's the radio</b><br>A grandson's song for his grandpa's 80th, played in the truck</td>
+<td align="center" width="33%"><a href="https://www.instagram.com/reel/Dfim7rbjMKM/"><img src="docs/examples/soldier-home.gif" width="240" alt="Dad doesn't know I'm home — AI short video made with Claude Code and Seedance 2.5"></a><br><b>Dad doesn't know I'm home</b><br>A soldier surprises his dad while a singer performs the song</td>
+<td align="center" width="33%"><a href="https://www.instagram.com/reel/DgRKG81o0u5/"><img src="docs/examples/trucker-last-day.gif" width="240" alt="His last day trucking — AI short video made with Claude Code and Seedance 2.5"></a><br><b>His last day trucking</b><br>A son's song for his dad's final run</td>
+</tr>
+</table>
+
 ## Part of a 3-skill AI short-video pipeline
 
 ```mermaid
@@ -149,6 +164,7 @@ scripts/                     cut_song.py, previz.py + previz_place.py (Blender p
 assets/                      profile.example.md (a filled example for a fictional bakery), scenario-template.md,
                              handoff-cd.example.json
 evals/                       evals.json and the scenarios and words file they use
+docs/examples/               preview GIFs of reels made with the pipeline (README only)
 ```
 
 Tests: `python3 -m pytest scripts -q` — with the three skills installed side by side, 142 pass; this repo alone, 45 pass
